@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="styles/styles.css" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@400..800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- PANTALLA INICIAL: Formulario de inicio -->
+    <section class="welcome">
+      <div class="wrapper">
+        <div class="welcome__container">
+          <div class="welcome__content">
+            <div class="welcome__content__enterprise">
+              <div class="welcome__content__enterprise__logo__container">
+                <span class="material-symbols-outlined icon__select"
+                  >savings</span
+                >
+              </div>
+              <h2>Budget Manager</h2>
+            </div>
+            <div class="welcome__content__heading">
+              <h1>¡Gestiona tu presupuesto!</h1>
+              <p>
+                Ingresa tu nombre y tu presupuesto inicial para configurar tu
+                panel principal.
+              </p>
+            </div>
+            <form class="welcome__content__form">
+              <div class="welcome__content__form__container">
+                <label for="txtName">Tu nombre</label>
+                <input
+                  required
+                  type="text"
+                  id="txtName"
+                  placeholder="EJ: Marcos"
+                />
+                <p class="welcome__content__form__container__error"></p>
+              </div>
+              <div class="welcome__content__form__container">
+                <label for="numBudgetInitial">Presupuesto inicial</label>
+                <input
+                  required
+                  type="text"
+                  id="numBudgetInitial"
+                  placeholder="$ 2000.00"
+                />
+                <p
+                  class="welcome__content__form__container__error welcome__budget--error"
+                ></p>
+              </div>
+              <input
+                disabled
+                type="submit"
+                class="welcome__content__form__submit"
+                value="Continuar al dashboard"
+              />
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DASHBOARD: Pantalla principal -->
+    <section class="dashboard">
+      <header class="dashboard__header">
+        <div class="wrapper">
+          <div class="header__content">
+            <div class="header__content__enterprise">
+              <div class="header__content__enterprise__logo__container">
+                <span class="material-symbols-outlined icon__select"
+                  >savings</span
+                >
+              </div>
+              <h2>Budget Manager</h2>
+            </div>
+            <div class="header__content__session">
+              <p>¡Hola, <span></span>!</p>
+              <button>
+                <span class="material-symbols-outlined">logout</span> Salir
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+      <main class="dashboard__main">
+        <div class="wrapper">
+          <div class="main__content">
+            <h3>¡Hola, <span></span>!</h3>
+            <div class="dashboard__main__bento">
+              <!-- REMAINING BUDGET -->
+              <article class="dashboard__main__bento__item bento__item--green">
+                <div class="dashboard__main__bento__item__heading">
+                  <p>Presupuesto restante</p>
+                  <span class="material-symbols-outlined icon__select"
+                    >savings</span
+                  >
+                </div>
+                <div class="dashboard__main__bento__item__body">
+                  <h4>0</h4>
+                  <p>Presupuesto disponible luego del conteo de gastos</p>
+                </div>
+              </article>
+
+              <!-- INITIAL BUDGET -->
+              <article class="dashboard__main__bento__item">
+                <div class="dashboard__main__bento__item__heading">
+                  <p>Presupuesto inicial</p>
+                  <span class="material-symbols-outlined icon__select"
+                    >flag</span
+                  >
+                </div>
+                <div class="dashboard__main__bento__item__body">
+                  <h4 class="item__body__initial__budget">0</h4>
+                  <p>Presupuesto inicial establecido por ti</p>
+                </div>
+              </article>
+
+              <!-- ADD-EXPENSE -->
+              <article class="dashboard__main__bento__item bento__item__add">
+                <h4 class="bento__item__add__title">Agregar gasto</h4>
+                <form class="bento__item__add__form">
+                  <div class="bento__item__add__form__container">
+                    <label for="numAmount">Gasto</label>
+                    <input type="number" id="numAmount" placeholder="$ 0.00" />
+                    <p></p>
+                  </div>
+
+                  <div class="bento__item__add__form__container">
+                    <label for="txtNameExpense">Nombre</label>
+                    <input
+                      type="text"
+                      id="txtNameExpense"
+                      placeholder="EJ: Comida, viajes"
+                    />
+                    <p></p>
+                  </div>
+                  <button
+                    disabled
+                    type="submit"
+                    class="bento__item__add__form__submit"
+                  >
+                    <span class="material-symbols-outlined">add</span>
+                    Agregar
+                  </button>
+                </form>
+              </article>
+
+              <!-- EXPENSES LIST -->
+              <article class="dashboard__main__bento__item bento__list">
+                <div class="bento__list__headings">
+                  <h4 class="bento__list__headings__title">Gastos</h4>
+                  <p class="bento__list__headings__subtitle">
+                    <span>4</span> gastos
+                  </p>
+                </div>
+                <div class="bento__list__wrapper">
+                  <div class="bento__list__empty">
+                    <div class="bento__list__empty__illustration__container">
+                      <img
+                        src="./utils/imgs/empty-data.svg"
+                        alt="Ilustración de no se encontraron gastos"
+                      />
+                    </div>
+                    <p>No se encontraron gastos</p>
+                  </div>
+
+                  <!-- DINÁMICO -->
+                  <div class="bento__list__expenses"></div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </main>
+    </section>
+
+    <script src="./js/app.js"></script>
+  </body>
+</html>
